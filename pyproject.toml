@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wrong-answers"
+version = "0.1.0"
+description = "Does the fix actually work? Measuring confident wrong answers of a small LLM on SQuAD 2.0."
+requires-python = ">=3.11"
+dependencies = ["numpy==2.1.3", "matplotlib==3.9.2"]
+
+[project.optional-dependencies]
+model = ["torch==2.5.1", "transformers==4.46.3", "accelerate==1.1.1"]
+dev = ["pytest==8.3.3", "ruff==0.7.4", "mypy==1.13.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/wrong_answers/demo.py" = ["E501"]  # embedded HTML/JS template

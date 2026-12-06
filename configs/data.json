@@ -1,0 +1,8 @@
+{
+  "seed": 2026,
+  "n_dev": 200,
+  "n_test": 400,
+  "dev_article_fraction": 0.34,
+  "bm25_k1": 1.2,
+  "bm25_b": 0.75
+}

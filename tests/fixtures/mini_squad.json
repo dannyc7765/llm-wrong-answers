@@ -1,0 +1,35 @@
+{"version": "v2.0", "data": [
+ {"title": "Alpha", "paragraphs": [
+   {"context": "The red fox lives in the northern forest. It was first described in 1758.",
+    "qas": [
+      {"id": "a1", "question": "Where does the red fox live?", "is_impossible": false, "answers": [{"text": "the northern forest", "answer_start": 22}, {"text": "northern forest", "answer_start": 26}]},
+      {"id": "a2", "question": "When was the blue fox first described?", "is_impossible": true, "answers": [], "plausible_answers": [{"text": "1758", "answer_start": 68}]}
+    ]},
+   {"context": "Foxes eat rabbits and berries during the summer months.",
+    "qas": [
+      {"id": "a3", "question": "What do foxes eat in summer?", "is_impossible": false, "answers": [{"text": "rabbits and berries", "answer_start": 10}]},
+      {"id": "a4", "question": "What do foxes eat in winter?", "is_impossible": true, "answers": []}
+    ]}
+ ]},
+ {"title": "Beta", "paragraphs": [
+   {"context": "Mount Kilimanjaro is the highest mountain in Africa, rising 5,895 metres.",
+    "qas": [
+      {"id": "b1", "question": "What is the highest mountain in Africa?", "is_impossible": false, "answers": [{"text": "Mount Kilimanjaro", "answer_start": 0}]},
+      {"id": "b2", "question": "What is the lowest mountain in Africa?", "is_impossible": true, "answers": []}
+    ]}
+ ]},
+ {"title": "Gamma", "paragraphs": [
+   {"context": "Python is a programming language created by Guido van Rossum in 1991.",
+    "qas": [
+      {"id": "c1", "question": "Who created Python?", "is_impossible": false, "answers": [{"text": "Guido van Rossum", "answer_start": 44}]},
+      {"id": "c2", "question": "Who created Ruby?", "is_impossible": true, "answers": []}
+    ]}
+ ]},
+ {"title": "Delta", "paragraphs": [
+   {"context": "The Nile flows north into the Mediterranean Sea.",
+    "qas": [
+      {"id": "d1", "question": "Where does the Nile flow into?", "is_impossible": false, "answers": [{"text": "the Mediterranean Sea", "answer_start": 25}]},
+      {"id": "d2", "question": "Where does the Amazon flow into?", "is_impossible": true, "answers": []}
+    ]}
+ ]}
+]}

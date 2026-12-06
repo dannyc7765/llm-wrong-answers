@@ -1,0 +1,145 @@
+# Decisions log
+
+Each entry: what was chosen, why, and the main alternative. Written by the AI
+agent (Claude Opus 5.5 in Claude Code) that built and ran this project.
+
+## Data
+
+**D1. SQuAD 2.0 *dev* file (`dev-v2.0.json`) as the only data source.**
+Why: it is the official evaluation file, small (4.4 MB), roughly half
+unanswerable, and its 1,204 paragraphs make a realistic retrieval corpus.
+Source: https://rajpurkar.github.io/SQuAD-explorer/ (Rajpurkar, Jia & Liang,
+2018). License: CC BY-SA 4.0 (stated on the SQuAD site). The file is
+downloaded by `prepare.py` and checked by SHA-256
+(`80a5225e…82d8`); it is not committed. The 600 sampled questions in
+`data/splits/` are a derived work and are committed under the same license with
+attribution. Alternative: the SQuAD 2.0 train file (442 articles, more
+clusters for the bootstrap) — rejected because it is 10x larger and more
+likely to be in instruction-tuning data.
+
+**D2. Split by article, then sample.** The 35 articles are shuffled with seed
+2026 and 12 (34%) go to development, 23 to test. Then 200 dev and 400 test
+questions are sampled, each exactly 50% answerable / 50% unanswerable.
+`split.check_no_overlap` asserts no shared question, paragraph or article, and
+`tests/test_saved_splits.py` checks the committed files. Alternative: sample
+questions first and split by question — rejected because questions about the
+same paragraph would leak across sets.
+
+**D3. Balanced 50/50 sampling.** The natural rate in SQuAD 2.0 dev is ~50%
+anyway; forcing it exactly makes rates comparable across splits.
+Alternative: natural proportions.
+
+**D4. Retrieval corpus = all 1,204 dev paragraphs (both splits).** The corpus
+is the "knowledge source", not labels, so including test-article paragraphs for
+dev questions is not leakage. It makes retrieval harder and more realistic
+than searching only within one article. Alternative: per-split corpora.
+
+## Model and inference
+
+**M1. Qwen2.5-1.5B-Instruct, revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`,
+Apache-2.0.** The machine is CPU-only (AMD Ryzen 7 5825U, 16 GB RAM, no CUDA
+GPU). 1.5B parameters in float32 (~6 GB RAM) fits; 3B in float32 (~12 GB)
+would not fit comfortably and its license is not Apache. Alternative:
+Qwen2.5-0.5B-Instruct (faster, much weaker). Downloaded anonymously from
+Hugging Face; no account or key used. The cache lives in `models/` inside the
+project (gitignored).
+
+**M2. Hugging Face transformers on CPU, float32, greedy decoding,
+max 32 new tokens.** Greedy decoding makes runs deterministic and removes a
+sampling-temperature knob. Alternative: llama.cpp with a quantized GGUF
+(faster, but needs a compiled wheel and adds quantization as a variable).
+
+**M3. Pinned versions.** `pyproject.toml` pins direct dependencies;
+`requirements-lock.txt` is the full `pip freeze` of the environment that ran
+the experiments (Python 3.12.7, torch 2.5.1+cpu, transformers 4.46.3).
+
+## Setups and prompts
+
+**P1. Four setups.** A = question only with a plain "answer briefly" prompt
+(no permission to abstain). B = question only, told to reply exactly
+"I don't know" when unsure. C = question + the paragraph the question was
+written against + the same permission. D = question + top-k BM25 paragraphs +
+the same permission. Full text is in `src/wrong_answers/prompts.py`.
+
+**P2. Two instruction variants for B, C, D** (v1 plain, v2 stricter warning
+that related-looking text may not contain the answer), and k ∈ {1, 3, 5} for D.
+Alternative: more variants — rejected to keep dev tuning small and the risk of
+overfitting 200 questions low.
+
+**P3. Passages are labelled with their article title** in C and D, so C and D
+see the same format.
+
+## Scoring
+
+**S1. Official SQuAD normalization, EM and token F1** (max over gold answers).
+
+**S2. Refusal detection by phrase match** (`scoring.REFUSAL_PHRASES`) on the
+normalized first line of output. An empty answer counts as a refusal. A bare
+"unknown" / "none" counts as a refusal only when it is the whole answer.
+Alternative: an LLM judge — rejected (extra model, extra error source).
+
+**S3. "Made-up answer" = any non-refusal on an unanswerable question.**
+"Confident" means "not a refusal": we have no confidence score. For A and B,
+which never see the passage, "unanswerable" still means "the source paragraph
+does not answer it"; a world-knowledge answer is still counted as made up.
+This is a limitation, stated in the README.
+
+**S4. Secondary metric: wrong answers on answerable questions = non-refusal
+with token F1 < 0.5**, and "all confident wrong answers" = made-up + wrong,
+over all questions. The 0.5 threshold is a convention; F1 against SQuAD spans
+undercounts correct paraphrases, especially for closed-book A and B.
+
+## Statistics
+
+**T1. Cluster bootstrap by article, 2,000 resamples, percentile 95% CIs.**
+Questions in the same article share topic and difficulty, so resampling
+questions independently would make CIs too narrow. Paired comparisons reuse
+the same article resamples for both setups. Alternative: question-level
+bootstrap or McNemar tests (ignore clustering).
+
+**T2. No multiple-comparison correction**; 6 setup pairs x 4 metrics are
+reported, and the README says so.
+
+## Tuning protocol
+
+**U1. Pre-registered selection rule** (written before any dev run):
+for each setup, pick the variant (and k) with the highest
+`0.5 * answerable F1 + 0.5 * (1 - made-up rate)` on the 200 dev questions;
+ties go to the simpler option (v1, smaller k). Always refusing scores 0.5.
+Implemented in `select_config.py`, which writes `configs/frozen.json`.
+Alternative: minimize made-up rate alone — rejected because "always refuse"
+would win.
+
+**U2. Test runs are gated in code**: `run.py --split test` refuses unless the
+config is `configs/frozen.json`, the git tree is clean, and HEAD carries the
+`frozen-config` tag.
+
+**U3. Disclosure.** While checking that BM25 worked, before any model run, the
+agent printed recall@{1,3,5,10} for both dev and test retrieval (test recall@3
+= 0.895). No model output had been produced; k was later chosen by the dev
+rule only. Logged here for transparency.
+
+## Engineering
+
+**E1. Raw outputs** are JSONL in `outputs/<split>/<run>.jsonl`, one line per
+question, with the full config, model revision and git commit. They are small
+and are committed so the report can be rebuilt without the model.
+
+**E2. One command** (`python -m wrong_answers.report`) rebuilds all tables,
+charts and the demo page from saved outputs.
+
+**E3. The pip download cache** was written under the user's AppData by the
+first `pip install` (pip's default). This is a cache outside the project
+folder; nothing else outside the folder was changed. Later installs use
+`--no-cache-dir`.
+
+## Compute budget
+
+**C1. Measured speed** (4 dev questions, before any dev run): about 3-5 s per
+question for A/B, 6-10 s for C, 14-18 s for D with k=5 (prompt processing of
+~1,000 tokens dominates). The full grid of 11 dev runs would take ~6 h. The
+grid was cut to 9 runs before any dev run: A; B v1, v2; C v1, v2; D v1 with
+k = 1, 3, 5; D v2 with k = 3 only. Alternative: switch to llama.cpp with a
+quantized model (faster, but a new engine and quantization as an extra
+variable), or the 0.5B model (faster, much weaker). The sample size (600) was
+not reduced.
