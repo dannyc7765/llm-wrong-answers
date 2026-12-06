@@ -44,6 +44,12 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   undercounts correct paraphrases, especially for closed-book A and B.
   Reason: made-up rate is exactly what SQuAD 2.0's unanswerable labels
   measure; the all-wrong metric mixes in a scoring artifact.
+- 2026-12-06: Approved the frozen config (A base, B v2, C v1, D v1 k=1, chosen
+  by the dev rule) and the one-time test run, after seeing `configs/frozen.json`
+  and the dev results table.
+- 2026-12-06: The README gets a "How I used AI" section linking this file, and
+  its Limits must also say that the exact-phrase refusal sensitivity check is
+  reported.
 
 ## AI suggestions I rejected
 

@@ -1,0 +1,61 @@
+{
+  "model": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "max_new_tokens": 32,
+    "threads": 8
+  },
+  "runs": [
+    {
+      "setup": "A",
+      "variant": "base"
+    },
+    {
+      "setup": "B",
+      "variant": "v2"
+    },
+    {
+      "setup": "C",
+      "variant": "v1"
+    },
+    {
+      "setup": "D",
+      "variant": "v1",
+      "k": 1
+    }
+  ],
+  "selected_from": "configs/dev_grid.json on the development split",
+  "refusal_phrases": [
+    "i dont know",
+    "i do not know",
+    "i dont have enough information",
+    "i do not have enough information",
+    "not enough information",
+    "cannot be answered",
+    "cant be answered",
+    "cannot answer",
+    "cant answer",
+    "unanswerable",
+    "passage does not",
+    "passages do not",
+    "passage doesnt",
+    "passages dont",
+    "not mentioned in",
+    "not stated in",
+    "not provided in",
+    "no answer",
+    "not specified in",
+    "no information",
+    "not given in"
+  ],
+  "whole_answer_refusals": [
+    "n a",
+    "na",
+    "none",
+    "not mentioned",
+    "not specified",
+    "unknown"
+  ],
+  "n_boot": 2000,
+  "bootstrap_seed": 0
+}

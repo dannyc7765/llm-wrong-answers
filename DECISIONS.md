@@ -168,3 +168,25 @@ and all D v2 k=3 rows record commit `fd76d2c`; all earlier rows record
 `54879ab`. `git diff 54879ab fd76d2c` is empty for the runner, prompts, model
 wrapper, data loading, configs, splits and retrieval, so both commits generate
 answers the same way.
+
+## Test predictions (written 2026-12-06, after dev selection, before any test output)
+
+Frozen setups: A base, B v2, C v1, D v1 with k = 1 (`configs/frozen.json`).
+Predictions for the 400 test questions, from the dev results, before any
+test answer exists:
+
+1. Made-up rate order: A highest (≥ 0.90), then B (0.70-0.90), then C and D
+   (0.60-0.80). C and D will be within about 0.10 of each other, and the
+   paired C-D CI will include 0.
+2. No setup gets the made-up rate below 0.50: the "I don't know" permission
+   alone does not stop this 1.5B model from answering unanswerable questions
+   when a related passage is in view.
+3. Refusal cost on answerable questions: B highest (0.10-0.30); C and D
+   under 0.10; A near 0.
+4. Answerable F1: C highest (0.80-0.90), D 0.05-0.15 below C (retrieval
+   misses), A and B below 0.30.
+5. Recall@1 of the BM25 retriever on test will be within 0.05 of dev (0.77).
+6. B's lower made-up rate than A will come mostly from refusing more overall,
+   not from telling answerable and unanswerable apart: B's refusal rate on
+   answerable questions will be at least half of its refusal rate on
+   unanswerable ones.
