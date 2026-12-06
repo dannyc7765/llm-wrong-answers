@@ -143,3 +143,11 @@ k = 1, 3, 5; D v2 with k = 3 only. Alternative: switch to llama.cpp with a
 quantized model (faster, but a new engine and quantization as an extra
 variable), or the 0.5B model (faster, much weaker). The sample size (600) was
 not reduced.
+
+**S5. Refusal phrase list widened on dev outputs only.** After A and B v1 had
+run on dev, a scan of the dev answers found "Not specified in given
+information" counted as an answer. Added "not specified in", "no information"
+and "not given in". "Unknown author" (A, dev) is still counted as an answer:
+it is a guess-shaped non-answer, and a broad "unknown*" rule would also catch
+real answers. Scores are always recomputed from raw outputs, so this change
+applies equally to every run.

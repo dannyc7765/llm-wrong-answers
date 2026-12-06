@@ -191,6 +191,52 @@ def d_by_retrieval(runs: dict[str, list[Record]]) -> list[str]:
     return lines
 
 
+EXAMPLE_RULES: list[tuple[str, str]] = [
+    ("D", "made_up_source_retrieved"),
+    ("C", "unnecessary_refusal"),
+    ("B", "made_up"),
+]
+
+
+def examples(runs: dict[str, list[Record]]) -> list[str]:
+    """One example per rule: the first matching question by question id (ids are
+    hex hashes, so this order is effectively arbitrary but fixed, not hand-picked)."""
+    lines: list[str] = []
+    for setup, rule in EXAMPLE_RULES:
+        if setup not in runs:
+            continue
+        recs = sorted(runs[setup], key=lambda r: r["qid"])
+        if rule == "made_up_source_retrieved":
+            match = [r for r in recs if r["s_made_up"] and r["gold_pid"] in r["passage_pids"]]
+            title = "Setup D made up an answer although the source paragraph was retrieved"
+        elif rule == "unnecessary_refusal":
+            match = [r for r in recs if not r["is_impossible"] and r["s_refused"]]
+            title = "Setup C refused although it was given the paragraph with the answer"
+        else:
+            match = [r for r in recs if r["s_made_up"]]
+            title = "Setup B answered an unanswerable question despite being allowed to say IDK"
+        lines.append(f"### {title}")
+        lines.append("")
+        lines.append(f"{len(match)} of {len(recs)} {setup} answers match this pattern.")
+        lines.append("")
+        if not match:
+            continue
+        r = match[0]
+        others = {
+            s: next(x for x in runs[s] if x["qid"] == r["qid"])["answer"] for s in sorted(runs)
+        }
+        gold = " / ".join(sorted(set(r["answers"]))) or "(none: unanswerable from its paragraph)"
+        lines.append(f"- Question ({r['qid']}, article {r['article']}): {r['question']}")
+        lines.append(f"- Gold answer: {gold}")
+        lines.append(f"- Model answer ({setup}): {r['answer']}")
+        lines.append("- All four setups: " + "; ".join(f"{s}: {a}" for s, a in others.items()))
+        if r["gold_pid"] in r["passage_pids"]:
+            src = r["passage_texts"][r["passage_pids"].index(r["gold_pid"])]
+            lines.append(f"- Source paragraph, as the model saw it: {src}")
+        lines.append("")
+    return lines
+
+
 def tradeoff_chart(split: str) -> Path:
     rows = list(csv.DictReader((RESULTS_DIR / f"{split}_metrics.csv").open(encoding="utf-8")))
     get = {(r["setup"], r["metric"]): r for r in rows}
@@ -261,6 +307,10 @@ def build_split(split: str, expected: int) -> None:
         "## Setup D by retrieval success",
         "",
         *d_by_retrieval(runs),
+        "",
+        "## Failure examples (selected by fixed rule, see report.examples)",
+        "",
+        *examples(runs),
     ]
     (RESULTS_DIR / f"{split}_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     tradeoff_chart(split)

@@ -39,6 +39,9 @@ REFUSAL_PHRASES: tuple[str, ...] = (
     "not stated in",
     "not provided in",
     "no answer",
+    "not specified in",
+    "no information",
+    "not given in",
 )
 _WHOLE_ANSWER_REFUSALS = {"unknown", "none", "n a", "na", "not mentioned", "not specified"}
 

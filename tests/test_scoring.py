@@ -48,7 +48,15 @@ def test_clean_output(raw, expected):
 
 @pytest.mark.parametrize(
     "text",
-    ["I don't know", "i do not know.", "The passage does not say", "Unknown", "", "unanswerable"],
+    [
+        "I don't know",
+        "i do not know.",
+        "The passage does not say",
+        "Unknown",
+        "",
+        "unanswerable",
+        "Not specified in given information",
+    ],
 )
 def test_refusals_detected(text):
     assert is_refusal(text)
