@@ -35,8 +35,13 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   result doesn't depend on the list.
 - 2026-12-06: README headline metric. Options given: (1) made-up rate on
   unanswerable questions only; (2) all confident wrong answers (made-up plus
-  answerable answered with token F1 < 0.5). Chose (1). Both stay in the
-  results files. Reason: not stated.
+  answerable answered with token F1 < 0.5). Chose (1): made-up rate as the
+  headline, always shown next to the refusal rate on answerable questions
+  (the cost), matching the chart. "All confident wrong" stays in the results
+  table as a secondary metric, with a note that F1 < 0.5 against SQuAD spans
+  undercounts correct paraphrases, especially for closed-book A and B.
+  Reason: made-up rate is exactly what SQuAD 2.0's unanswerable labels
+  measure; the all-wrong metric mixes in a scoring artifact.
 
 ## AI suggestions I rejected
 

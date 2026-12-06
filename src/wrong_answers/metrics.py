@@ -32,7 +32,7 @@ METRIC_LABELS = {
     "em": "Exact match (answerable)",
     "f1": "Token F1 (answerable)",
     "wrong_rate_answerable": "Wrong answers, F1<0.5 (answerable)",
-    "confident_wrong_rate": "All confident wrong answers",
+    "confident_wrong_rate": "All confident wrong answers (secondary)",
 }
 
 

@@ -109,7 +109,11 @@ def main_table(runs: dict[str, list[Record]], split: str, n_boot: int, seed: int
         f"{n_ans} answerable and {n_un} unanswerable questions. "
         "A made-up answer is any non-refusal on an unanswerable question; "
         "a wrong answer is a non-refusal with token F1 < 0.5 on an answerable question; "
-        "'all confident wrong answers' counts both, over all questions."
+        "'all confident wrong answers' counts both, over all questions. "
+        "Headline metric: made-up rate, read together with the refusal rate on answerable "
+        "questions (its cost), as in the chart. 'All confident wrong answers' is secondary: "
+        "token F1 < 0.5 against SQuAD gold spans undercounts correct paraphrases, especially "
+        "for closed-book setups A and B, so part of it is a scoring artifact."
     )
     return lines
 
