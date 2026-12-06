@@ -8,3 +8,7 @@ data/raw/
 models/
 *.egg-info/
 .hf_cache/
+
+# Owner-only files, kept local
+STUDY.md
+review.csv

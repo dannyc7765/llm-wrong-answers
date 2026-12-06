@@ -1,7 +1,10 @@
 # Project: Does the fix actually work? Measuring LLM wrong answers
 
 ## Mode
-Build, run and polish this whole project end to end without asking me questions. Make sensible choices, record each in DECISIONS.md with the reason and the alternative, and keep going until the "Done" list passes.
+Build, run and polish this whole project end to end. Make sensible choices on routine matters, record each in DECISIONS.md with the reason and the alternative, and keep going until the "Done" list passes.
+
+## Decision points
+Stop at real decision points (model choice, metric definitions, scoring rules, what to report). Give me 2 options with trade-offs, wait for my choice, and log my choice and reason in AI-LOG.md. No quizzes.
 
 ## Owner
 Emory CS senior (May 2027) targeting data, software and AI/ML roles. This is an AI-assisted portfolio project. I need to understand and defend it in interviews.
@@ -47,7 +50,6 @@ On questions where some have an answer in the source text and some do not, which
 7. Authorship: state that AI tools wrote and ran the project. Do not claim I wrote, reviewed or hand-labeled anything unless I have told you I did.
 
 ## Hard limits
-- No questions to me. If blocked, take the safest free option and log it.
 - Spend no money, use no paid API, and use no account or key I have not set up for this project.
 - Do not delete or change anything outside this folder. Commit locally; do not push or publish.
 - Never invent, cherry-pick or adjust results. Every number comes from code that ran. Report null or negative results.
@@ -58,5 +60,4 @@ On questions where some have an answer in the source text and some do not, which
 - [ ] Frozen test run finished and results reproducible with one command
 - [ ] Every README number matches a generated file
 - [ ] A fresh-eyes review for leakage, scoring bugs and overclaiming, with fixes applied
-- [ ] STUDY.md written: 60-second and 3-minute explanations, code walkthrough, 20 hard interview questions with answers, 3 functions I should rewrite myself, and the project's weakest points
 - [ ] Final summary listing what was built, the real results, and what I still need to check
