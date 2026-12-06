@@ -159,3 +159,12 @@ written into `configs/frozen.json` when the config is frozen, and
 cannot change after the test run. The report also gives the made-up rate under
 an exact-phrase rule (refusal only if the answer is exactly "I don't know" or
 empty), computed from the same saved outputs.
+
+**C2. Dev grid interrupted once and resumed.** Claude Code stopped the dev
+run for low system memory during D v1 k=5 (157/200 done). Every saved line was
+valid JSON. After the owner closed other apps, the run was resumed (the runner
+skips questions already in the output file). The 43 remaining D v1 k=5 rows
+and all D v2 k=3 rows record commit `fd76d2c`; all earlier rows record
+`54879ab`. `git diff 54879ab fd76d2c` is empty for the runner, prompts, model
+wrapper, data loading, configs, splits and retrieval, so both commits generate
+answers the same way.
