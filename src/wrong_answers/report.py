@@ -28,6 +28,7 @@ from .metrics import (  # noqa: E402
     read_jsonl,
 )
 from .retrieval import recall_at_k  # noqa: E402
+from .scoring import REFUSAL_PHRASES, WHOLE_ANSWER_REFUSALS  # noqa: E402
 
 FROZEN = PROJECT_ROOT / "configs" / "frozen.json"
 SETUP_NAMES = {
@@ -37,6 +38,7 @@ SETUP_NAMES = {
     "D": "D: BM25 passages + IDK allowed",
 }
 MAIN_METRICS = ["made_up_rate", "refusal_rate_answerable", "em", "f1", "confident_wrong_rate"]
+SENSITIVITY_METRICS = ["made_up_rate", "made_up_rate_exact"]
 PAIRS_METRICS = ["made_up_rate", "refusal_rate_answerable", "f1", "confident_wrong_rate"]
 
 
@@ -108,6 +110,44 @@ def main_table(runs: dict[str, list[Record]], split: str, n_boot: int, seed: int
         "A made-up answer is any non-refusal on an unanswerable question; "
         "a wrong answer is a non-refusal with token F1 < 0.5 on an answerable question; "
         "'all confident wrong answers' counts both, over all questions."
+    )
+    return lines
+
+
+def sensitivity_table(
+    runs: dict[str, list[Record]], split: str, n_boot: int, seed: int
+) -> list[str]:
+    """Made-up rate under the primary phrase-list rule vs. the exact-phrase rule."""
+    rows = metric_table(runs, SENSITIVITY_METRICS, n_boot, seed)
+    by = {(r.run, r.metric): r.interval for r in rows}
+    write_csv(
+        RESULTS_DIR / f"{split}_sensitivity.csv",
+        ["setup", "metric", "point", "ci_low", "ci_high"],
+        [
+            [
+                r.run,
+                r.metric,
+                round(r.interval.point, 4),
+                round(r.interval.low, 4),
+                round(r.interval.high, 4),
+            ]
+            for r in rows
+        ],
+    )
+    lines = [
+        "| Setup | Made-up rate, phrase-list rule (primary) | Made-up rate, exact-phrase rule |",
+        "|---|---|---|",
+    ]
+    for setup in sorted(runs):
+        cells = []
+        for m in SENSITIVITY_METRICS:
+            iv = by[(setup, m)]
+            cells.append(f"{pct(iv.point)} [{pct(iv.low)}, {pct(iv.high)}]")
+        lines.append(f"| {SETUP_NAMES[setup]} | " + " | ".join(cells) + " |")
+    lines.append("")
+    lines.append(
+        "Exact-phrase rule: an answer counts as a refusal only if it is exactly "
+        '"I don\'t know" (after SQuAD normalization) or empty. Same saved outputs, no re-run.'
     )
     return lines
 
@@ -276,8 +316,17 @@ def tradeoff_chart(split: str) -> Path:
     return out
 
 
+def check_refusal_rule_frozen(frozen: dict[str, object]) -> None:
+    """Fail if the refusal rule in scoring.py differs from the one frozen in the config."""
+    if frozen.get("refusal_phrases") != list(REFUSAL_PHRASES) or frozen.get(
+        "whole_answer_refusals"
+    ) != sorted(WHOLE_ANSWER_REFUSALS):
+        raise SystemExit("refusal rule in scoring.py differs from configs/frozen.json")
+
+
 def build_split(split: str, expected: int) -> None:
     frozen = load_json(FROZEN)
+    check_refusal_rule_frozen(frozen)
     n_boot, seed = frozen["n_boot"], frozen["bootstrap_seed"]
     runs = load_runs(split)
     check_runs(runs, expected)
@@ -292,6 +341,10 @@ def build_split(split: str, expected: int) -> None:
         "## Main metrics",
         "",
         *main_table(runs, split, n_boot, seed),
+        "",
+        "## Sensitivity check: refusal rule",
+        "",
+        *sensitivity_table(runs, split, n_boot, seed),
         "",
         "## Paired differences (same questions, same article resamples)",
         "",

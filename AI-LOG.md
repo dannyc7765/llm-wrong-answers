@@ -21,6 +21,22 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-06: The README Limits section must say that there are only 35
   articles, so article-level bootstrap CIs are unstable, and that the model is
   a 1.5B model on CPU.
+- 2026-12-06: Dev tuning rule. Options given: (1) balanced score
+  0.5 x answerable F1 + 0.5 x (1 - made-up rate); (2) lowest made-up rate
+  among runs refusing at most 20% of answerable questions. Chose (1), the
+  rule the AI had already set. Reason: not stated.
+- 2026-12-06: Refusal rule. Options given: (1) phrase list (current);
+  (2) exact "I don't know" only. Chose (1) as the primary rule, frozen with the
+  config before the test run, with no changes to it after that. Also report the
+  made-up rate under the exact-phrase rule as a sensitivity check, computed
+  from saved outputs (no re-run). Reason: exact-only would count paraphrased
+  refusals like "Not specified in given information" as made-up answers, which
+  measures wording, not the model making things up. Reporting both shows the
+  result doesn't depend on the list.
+- 2026-12-06: README headline metric. Options given: (1) made-up rate on
+  unanswerable questions only; (2) all confident wrong answers (made-up plus
+  answerable answered with token F1 < 0.5). Chose (1). Both stay in the
+  results files. Reason: not stated.
 
 ## AI suggestions I rejected
 

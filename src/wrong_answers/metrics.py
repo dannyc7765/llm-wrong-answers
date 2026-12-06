@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .scoring import score_answer
+from .scoring import is_refusal_exact, score_answer
 from .stats import Interval, bootstrap_paired_diff, bootstrap_ratio, cluster_sums
 
 Record = dict[str, Any]
@@ -21,11 +21,13 @@ METRICS: dict[str, tuple[MetricFn, MetricFn]] = {
     "em": (lambda r: r["s_em"], lambda r: not r["is_impossible"]),
     "f1": (lambda r: r["s_f1"], lambda r: not r["is_impossible"]),
     "wrong_rate_answerable": (lambda r: r["s_wrong"], lambda r: not r["is_impossible"]),
+    "made_up_rate_exact": (lambda r: r["s_made_up_exact"], lambda r: r["is_impossible"]),
     "confident_wrong_rate": (lambda r: r["s_made_up"] or r["s_wrong"], lambda r: True),
 }
 
 METRIC_LABELS = {
     "made_up_rate": "Made-up answers (unanswerable)",
+    "made_up_rate_exact": "Made-up answers, exact-phrase refusal rule (sensitivity)",
     "refusal_rate_answerable": "Refusals (answerable)",
     "em": "Exact match (answerable)",
     "f1": "Token F1 (answerable)",
@@ -52,6 +54,7 @@ def add_scores(records: Sequence[Record]) -> list[Record]:
                 "s_f1": s.f1,
                 "s_made_up": s.made_up,
                 "s_wrong": s.wrong_answer,
+                "s_made_up_exact": r["is_impossible"] and not is_refusal_exact(r["answer"]),
             }
         )
     return out

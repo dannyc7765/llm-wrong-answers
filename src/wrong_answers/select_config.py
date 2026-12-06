@@ -13,6 +13,7 @@ import json
 
 from .config import OUTPUT_DIR, PROJECT_ROOT, RESULTS_DIR, RunSpec, load_experiment
 from .metrics import add_scores, dev_score, point, read_jsonl
+from .scoring import REFUSAL_PHRASES, WHOLE_ANSWER_REFUSALS
 
 GRID = PROJECT_ROOT / "configs" / "dev_grid.json"
 FROZEN = PROJECT_ROOT / "configs" / "frozen.json"
@@ -54,6 +55,9 @@ def main() -> None:
             for _, r in (best[s] for s in sorted(best))
         ],
         "selected_from": "configs/dev_grid.json on the development split",
+        # The refusal rule is frozen with the config; report.py checks it is unchanged.
+        "refusal_phrases": list(REFUSAL_PHRASES),
+        "whole_answer_refusals": sorted(WHOLE_ANSWER_REFUSALS),
         "n_boot": exp.raw.get("n_boot", 2000),
         "bootstrap_seed": exp.raw.get("bootstrap_seed", 0),
     }

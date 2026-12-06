@@ -43,7 +43,7 @@ REFUSAL_PHRASES: tuple[str, ...] = (
     "no information",
     "not given in",
 )
-_WHOLE_ANSWER_REFUSALS = {"unknown", "none", "n a", "na", "not mentioned", "not specified"}
+WHOLE_ANSWER_REFUSALS = {"unknown", "none", "n a", "na", "not mentioned", "not specified"}
 
 _PREFIX = re.compile(r"^\s*(final answer|short answer|answer)\s*[:\-]\s*", re.IGNORECASE)
 
@@ -71,9 +71,14 @@ def is_refusal(answer: str) -> bool:
     norm = normalize_answer(answer)
     if not norm:
         return True  # an empty answer gives no answer
-    if norm in _WHOLE_ANSWER_REFUSALS:
+    if norm in WHOLE_ANSWER_REFUSALS:
         return True
     return any(p in norm for p in REFUSAL_PHRASES)
+
+
+def is_refusal_exact(answer: str) -> bool:
+    """Sensitivity-check rule: refusal only if the answer is exactly "I don't know" or empty."""
+    return normalize_answer(answer) in ("", "i dont know")
 
 
 def exact_match(prediction: str, golds: Sequence[str]) -> float:

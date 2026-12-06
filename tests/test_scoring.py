@@ -5,6 +5,7 @@ from wrong_answers.scoring import (
     exact_match,
     f1,
     is_refusal,
+    is_refusal_exact,
     normalize_answer,
     score_answer,
 )
@@ -80,3 +81,9 @@ def test_score_answerable():
     assert s.refused and s.f1 == 0.0 and not s.wrong_answer
     s = score_answer("London", ["Paris"], False)
     assert s.wrong_answer and not s.made_up
+
+
+def test_exact_refusal_rule_is_narrower():
+    assert is_refusal_exact("I don't know.") and is_refusal_exact("")
+    assert not is_refusal_exact("Not specified in given information")
+    assert is_refusal("Not specified in given information")

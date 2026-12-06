@@ -151,3 +151,11 @@ and "not given in". "Unknown author" (A, dev) is still counted as an answer:
 it is a guess-shaped non-answer, and a broad "unknown*" rule would also catch
 real answers. Scores are always recomputed from raw outputs, so this change
 applies equally to every run.
+
+**S6. Refusal rule frozen; exact-phrase sensitivity check (owner's decision,
+see AI-LOG.md).** The phrase-list rule (S2, S5) is the primary rule. It is
+written into `configs/frozen.json` when the config is frozen, and
+`report.py` stops if `scoring.REFUSAL_PHRASES` no longer matches, so the rule
+cannot change after the test run. The report also gives the made-up rate under
+an exact-phrase rule (refusal only if the answer is exactly "I don't know" or
+empty), computed from the same saved outputs.

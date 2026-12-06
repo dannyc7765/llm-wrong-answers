@@ -56,3 +56,9 @@ def test_metric_table_and_paired():
     assert iv.point == pytest.approx(2 / 3)
     with pytest.raises(ValueError):
         paired(RUN_X, RUN_Y[:-1], "made_up_rate", n_boot=10, seed=0)
+
+
+def test_made_up_rate_exact_counts_paraphrased_refusals_as_made_up():
+    recs = add_scores([rec("9", "z", "Not specified in given information", [], True)])
+    assert point(recs, "made_up_rate") == 0.0
+    assert point(recs, "made_up_rate_exact") == 1.0
