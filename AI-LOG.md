@@ -24,7 +24,9 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-06: Dev tuning rule. Options given: (1) balanced score
   0.5 x answerable F1 + 0.5 x (1 - made-up rate); (2) lowest made-up rate
   among runs refusing at most 20% of answerable questions. Chose (1), the
-  rule the AI had already set. Reason: not stated.
+  rule the AI had already set. Kept the pre-registered rule (DECISIONS U1)
+  because it was fixed before any dev outputs existed; changing the selection
+  rule after seeing dev results would undermine the one-time test run.
 - 2026-12-06: Refusal rule. Options given: (1) phrase list (current);
   (2) exact "I don't know" only. Chose (1) as the primary rule, frozen with the
   config before the test run, with no changes to it after that. Also report the
