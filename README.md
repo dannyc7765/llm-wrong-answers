@@ -88,8 +88,18 @@ question id), not by hand. The first and third rules matched the same question.
 AI-assigned categories for 50 sampled development failures are in
 [`results/failure_categories.md`](results/failure_categories.md). The most
 common were answers built from a near-miss paragraph (15) and answers from
-memory with no relevant text in view (12). These labels were assigned by
-an AI model and have not been reviewed by a person.
+memory with no relevant text in view (12).
+
+**Human review.** I labeled the same 50 failures myself and agreed with
+Claude's label on 35 of 50 (70.0%, Cohen's kappa 0.64). I labeled all 50 in
+a sheet that hid Claude's labels, but I had briefly seen the AI-labeled file
+before labeling, so the comparison is not strictly blind. Most disagreements
+are on setups C and D: I called fewer answers near-miss (7 vs. 15) and more
+answers from memory (15 vs. 12). I marked 6 items as dataset issues where
+Claude marked 1; in my notes on 3 of them (items 34, 35 and 42) I say the
+passage contradicts the SQuAD gold label, so those look like bad gold labels.
+Every disagreement, with both labels and my notes:
+[`results/failure_review.md`](results/failure_review.md).
 
 ## Method
 
@@ -144,9 +154,12 @@ Every choice, with the alternative considered, is in
   secondary "all confident wrong" metric most.
 - Tuning used 200 dev questions and 9 runs; some selected variants won by
   small margins. D was tested only with k = 1, the dev winner.
-- Some SQuAD labels look wrong (example 2). The SQuAD 2.0 dev file is
+- Some SQuAD labels look wrong (example 2, and 3 of the 50 reviewed
+  failures). Scoring uses the gold labels as given. The SQuAD 2.0 dev file is
   public and may be in the model's training data.
-- The 50 failure-category labels are AI-assigned and not human-reviewed.
+- The 50 failure labels were checked by one person (me), not strictly blind,
+  and on dev failures only. Kappa from 50 items has no confidence interval and
+  is a rough figure.
 - The test run was interrupted once for low memory and resumed at the same
   tagged commit; no answer was generated twice (DECISIONS C3).
 
@@ -188,9 +201,11 @@ and ran the experiments. I wrote the brief (`CLAUDE.md`) and made the
 decisions logged in [`AI-LOG.md`](AI-LOG.md): at real decision points (the
 dev tuning rule, the refusal rule, the headline metric) Claude stopped and
 gave me two options with trade-offs, and I chose. I approved the frozen config
-before the one-time test run. The 50 failure-category labels were assigned
-by Claude and have not yet been reviewed by a person; `review.csv` (kept
-local) has an empty column for my own labels. AI-LOG.md also has sections for
+before the one-time test run. The 50 failure-category labels were first
+assigned by Claude; I then labeled the same 50 myself (see Human review
+above), and both sets are in
+[`results/failure_review.csv`](results/failure_review.csv). Claude wrote the
+code that computes the agreement. AI-LOG.md also has sections for
 AI suggestions I rejected and mistakes caught in review, left empty where
 nothing happened. Routine choices Claude made on its own are in
 [`DECISIONS.md`](DECISIONS.md).

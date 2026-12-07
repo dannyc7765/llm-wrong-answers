@@ -1,6 +1,6 @@
 # Development failure categories (AI-assigned labels)
 
-50 failures sampled with seed 7 from the frozen setups on the dev set (A: 13, B: 13, C: 12, D: 12). Labels assigned by Claude Opus 5.5 (AI) in Claude Code, 2026-12-07; not reviewed by a person. See review.csv.
+50 failures sampled with seed 7 from the frozen setups on the dev set (A: 13, B: 13, C: 12, D: 12). Labels assigned by Claude Opus 5.5 (AI) in Claude Code, 2026-12-07. The owner's own labels and the agreement with these are in failure_review.md and failure_review.csv.
 
 | Label | Count | Meaning |
 |---|---|---|

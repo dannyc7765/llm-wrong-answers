@@ -11,4 +11,7 @@ models/
 
 # Owner-only files, kept local
 STUDY.md
-review.csv
+
+# Owner's labeling workbooks; only the AI labels file is tracked
+labels/*
+!labels/ai_failure_labels.json

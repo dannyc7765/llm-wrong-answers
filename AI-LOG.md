@@ -50,6 +50,22 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-06: The README gets a "How I used AI" section linking this file, and
   its Limits must also say that the exact-phrase refusal sensitivity check is
   reported.
+- 2026-12-07: Labeled the 50 sampled dev failures myself, in a sheet that
+  hid Claude's labels. I had briefly seen the AI-labeled file before
+  labeling, so the comparison is not strictly blind. Options given: (1)
+  report my labels and the agreement in the README; (2) keep them private
+  and leave the README unchanged. Chose (1). The merged labels are committed
+  as `results/failure_review.csv`, which replaces the decision above to keep
+  review.csv local. `results/failure_review.md` (agreement, Cohen's kappa,
+  confusion table, every disagreement with my note) is generated from that
+  file. My labeling workbooks in `labels/` stay out of git. The README gets
+  a "Human review" paragraph, and Limits and "How this was built" no longer
+  say the labels are unreviewed.
+- 2026-12-07: I asked for the README to say that my 6 `dataset_issue`
+  labels point to likely bad SQuAD gold labels. The AI noted that only 3 of
+  my notes (items 34, 35, 42) say the passage contradicts the gold label;
+  for items 31 and 37 my notes say the question is not answerable, which
+  agrees with the gold label, and item 45 has no note. The README says 3.
 
 ## AI suggestions I rejected
 

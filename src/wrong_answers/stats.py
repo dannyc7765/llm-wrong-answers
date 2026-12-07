@@ -87,3 +87,20 @@ def bootstrap_paired_diff(
     diffs = diffs[~np.isnan(diffs)]
     lo, hi = np.quantile(diffs, [alpha / 2, 1 - alpha / 2])
     return Interval(point, float(lo), float(hi))
+
+
+def cohen_kappa(a: Sequence[str], b: Sequence[str]) -> float:
+    """Cohen's kappa for two raters labeling the same items.
+
+    kappa = (p_o - p_e) / (1 - p_e), where p_o is observed agreement and p_e is
+    the agreement expected by chance from each rater's label frequencies.
+    """
+    if len(a) != len(b) or not a:
+        raise ValueError("a and b must be non-empty and of equal length")
+    n = len(a)
+    p_o = sum(x == y for x, y in zip(a, b, strict=True)) / n
+    labels = set(a) | set(b)
+    p_e = sum((list(a).count(k) / n) * (list(b).count(k) / n) for k in labels)
+    if p_e == 1:
+        return 1.0
+    return (p_o - p_e) / (1 - p_e)

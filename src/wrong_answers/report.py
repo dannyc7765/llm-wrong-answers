@@ -390,8 +390,11 @@ def main() -> None:
     else:
         print("test outputs not found; skipped test results")
     from .demo import build_demo
+    from .failures import REVIEW, agreement
 
     build_demo()
+    if REVIEW.exists():
+        agreement()
     print(json.dumps({"results": str(RESULTS_DIR)}))
 
 

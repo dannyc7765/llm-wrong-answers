@@ -230,3 +230,27 @@ fresh clone with a fresh Python 3.12.7 venv, ruff, ruff format, mypy and all
 54 tests pass, the report rebuild matches the committed files, and the README
 number check passes. A venv on Python 3.14 could not install the pinned numpy
 (no wheel, no compiler); the README now says to use Python 3.12.
+
+## Owner's failure labels (2026-12-07)
+
+**H1. Merge.** The owner's labels came from `labels/review_blind.xlsx` (not
+tracked). They were merged into the review CSV by item number after checking
+that setup and question text matched on every row and that every label was
+one of the 9 fixed categories. Alternative: match by question id; the sheet
+had no id column.
+
+**H2. Agreement statistics.** Percent agreement and unweighted Cohen's kappa
+over the 9 categories, with no confidence interval. Alternative: a bootstrap
+CI for kappa. With 50 items and one human rater the CI would be wide and add
+little; the README calls kappa a rough figure instead.
+
+**H3. Keep human labels on rebuild.** `failures review` used to rewrite the
+review CSV with empty human columns. It now keeps existing `human_label` and
+`human_note` values. A rebuild produced a byte-identical file. Alternative:
+store human labels in a separate file; one CSV with both columns is simpler
+to read.
+
+**H4. Ignore rule.** `.gitignore` uses `labels/*` plus
+`!labels/ai_failure_labels.json`, not `labels/`. Ignoring the whole folder
+would also ignore future edits to the tracked AI labels file, which the
+pipeline reads.

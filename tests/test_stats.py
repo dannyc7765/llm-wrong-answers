@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from wrong_answers.stats import bootstrap_paired_diff, bootstrap_ratio, cluster_sums
+from wrong_answers.stats import bootstrap_paired_diff, bootstrap_ratio, cluster_sums, cohen_kappa
 
 
 def test_cluster_sums():
@@ -57,3 +57,24 @@ def test_paired_ci_narrower_than_unpaired_when_correlated():
     ib = bootstrap_ratio(base, cd, 1000, 0)
     unpaired_width = np.hypot(ia.high - ia.low, ib.high - ib.low)
     assert (iv.high - iv.low) < unpaired_width
+
+
+def test_kappa_perfect_agreement_is_one():
+    assert cohen_kappa(["x", "y", "x"], ["x", "y", "x"]) == pytest.approx(1.0)
+
+
+def test_kappa_matches_hand_computation():
+    # p_o = 3/4; p_e = (2/4)(3/4) + (2/4)(1/4) = 1/2; kappa = (3/4 - 1/2) / (1/2) = 1/2
+    assert cohen_kappa(["x", "x", "y", "y"], ["x", "x", "y", "x"]) == pytest.approx(0.5)
+
+
+def test_kappa_chance_level_is_zero():
+    # Each rater uses each label half the time and agrees on half the items.
+    assert cohen_kappa(["x", "x", "y", "y"], ["x", "y", "x", "y"]) == pytest.approx(0.0)
+
+
+def test_kappa_rejects_bad_input():
+    with pytest.raises(ValueError):
+        cohen_kappa(["x"], ["x", "y"])
+    with pytest.raises(ValueError):
+        cohen_kappa([], [])
