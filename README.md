@@ -191,8 +191,9 @@ empty column for that.
 
 The project was built by an AI agent working from a written brief
 (`CLAUDE.md`). At real decision points (the dev tuning rule, the refusal rule,
-the headline metric, approving the frozen config and the one-time test run)
-the agent stopped, gave two options with trade-offs, and I chose. Those
+the headline metric) the agent stopped, gave two options with trade-offs, and
+I chose. It also waited for my approval of the frozen config before the
+one-time test run. Those
 choices and my reasons are logged in [`AI-LOG.md`](AI-LOG.md), which also
 has sections for AI suggestions I rejected and mistakes caught in review
 (left empty where nothing happened). Routine choices the agent
