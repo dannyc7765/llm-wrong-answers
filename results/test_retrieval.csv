@@ -1,0 +1,4 @@
+questions,n,recall@1,recall@3,recall@5,recall@10
+all,400,0.77,0.895,0.925,0.9425
+answerable,200,0.77,0.895,0.93,0.95
+unanswerable,200,0.77,0.895,0.92,0.935

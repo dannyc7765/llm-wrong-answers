@@ -1,0 +1,9 @@
+setup,metric,point,ci_low,ci_high
+A,made_up_rate,1.0,1.0,1.0
+A,made_up_rate_exact,1.0,1.0,1.0
+B,made_up_rate,0.76,0.6807,0.8372
+B,made_up_rate_exact,0.765,0.6869,0.8393
+C,made_up_rate,0.795,0.7326,0.8458
+C,made_up_rate_exact,0.795,0.7326,0.8458
+D,made_up_rate,0.725,0.6514,0.7897
+D,made_up_rate_exact,0.725,0.6514,0.7897

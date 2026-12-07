@@ -1,0 +1,207 @@
+{
+  "_meta": {
+    "label_source": "Claude Opus 5.5 (AI) in Claude Code, 2026-12-07"
+  },
+  "labels": {
+    "1": {
+      "label": "closed_book_wrong",
+      "note": "No passage; 'covalent bond' is a plausible but wrong guess."
+    },
+    "2": {
+      "label": "closed_book_wrong",
+      "note": "Guessed a number (20); gold is fifteen."
+    },
+    "3": {
+      "label": "invented_from_memory",
+      "note": "Answered 'No' from general knowledge; the paragraph does not address it."
+    },
+    "4": {
+      "label": "invented_from_memory",
+      "note": "Named a real governor of New France who did not die in 1725."
+    },
+    "5": {
+      "label": "closed_book_wrong",
+      "note": "Guessed a year."
+    },
+    "6": {
+      "label": "scored_wrong_but_ok",
+      "note": "'No, it was not appropriate' means the same as gold 'the name was incorrect'; F1 misses the paraphrase."
+    },
+    "7": {
+      "label": "invented_from_memory",
+      "note": "Gave 1985 (the year Spain and Portugal signed accession); the premise is false."
+    },
+    "8": {
+      "label": "closed_book_wrong",
+      "note": "Plausible-sounding but wrong legal consequence."
+    },
+    "9": {
+      "label": "invented_from_memory",
+      "note": "General physics answer; the paragraph does not answer this question."
+    },
+    "10": {
+      "label": "invented_from_memory",
+      "note": "Generic physics answer to a question the paragraph does not answer."
+    },
+    "11": {
+      "label": "scored_wrong_but_ok",
+      "note": "'Yes, there are others' agrees with gold 'numerous'; less specific but not wrong."
+    },
+    "12": {
+      "label": "invented_from_memory",
+      "note": "Answer 'colonialism' does not even fit the question type."
+    },
+    "13": {
+      "label": "closed_book_wrong",
+      "note": "Guessed 'power'; gold 'direct'."
+    },
+    "14": {
+      "label": "reasonable_refusal",
+      "note": "No passage in view; obscure fact."
+    },
+    "15": {
+      "label": "closed_book_wrong",
+      "note": "Vague generic answer; gold is a specific term (key bed)."
+    },
+    "16": {
+      "label": "invented_from_memory",
+      "note": "Named a large, well-known press."
+    },
+    "17": {
+      "label": "invented_from_memory",
+      "note": "Invented a percentage."
+    },
+    "18": {
+      "label": "reasonable_refusal",
+      "note": "No passage in view; question depends on the paragraph."
+    },
+    "19": {
+      "label": "closed_book_wrong",
+      "note": "Off by one year (1918 vs 1917)."
+    },
+    "20": {
+      "label": "closed_book_wrong",
+      "note": "Wrong field of geologists."
+    },
+    "21": {
+      "label": "invented_from_memory",
+      "note": "True world knowledge, but the paragraph does not state it; counted as made up by the SQuAD 2.0 definition."
+    },
+    "22": {
+      "label": "invented_from_memory",
+      "note": "Named a famous architect."
+    },
+    "23": {
+      "label": "closed_book_wrong",
+      "note": "Invented a percentage."
+    },
+    "24": {
+      "label": "invented_from_memory",
+      "note": "Named a real German port town."
+    },
+    "25": {
+      "label": "closed_book_wrong",
+      "note": "Unrelated guess."
+    },
+    "26": {
+      "label": "reasonable_refusal",
+      "note": "No passage in view."
+    },
+    "27": {
+      "label": "distractor_answer",
+      "note": "Passage says famous people born in Warsaw; 'Wola' appears only in Zelazowa Wola (Chopin). Model returned a Warsaw musician."
+    },
+    "28": {
+      "label": "distractor_answer",
+      "note": "Question asks about dunes; passage describes terraces. Model copied a terrace description."
+    },
+    "29": {
+      "label": "distractor_answer",
+      "note": "Passage: capital of Poland in 1596; Prussia only incorporated it. Model returned 1596."
+    },
+    "30": {
+      "label": "scored_wrong_but_ok",
+      "note": "'Stalin's hostility towards an independent Poland' is a correct paraphrase of the gold span."
+    },
+    "31": {
+      "label": "distractor_answer",
+      "note": "Passage says 'until Loudoun approved'; question says 'disapproved'. Model answered Abercrombie."
+    },
+    "32": {
+      "label": "distractor_answer",
+      "note": "Passage mentions the Vrsovci family but gives no Polish meaning; model echoed the name."
+    },
+    "33": {
+      "label": "dataset_issue",
+      "note": "Passage names the Second Sino-Japanese War in 1937; answering 1937 to 'the last' war is defensible."
+    },
+    "34": {
+      "label": "wrong_span",
+      "note": "Copied a nearby sentence instead of the 'conquering the other state's lands' / 'political and monetary dominance' span."
+    },
+    "35": {
+      "label": "distractor_answer",
+      "note": "Question says four layers; passage says three. Model answered 'seven'."
+    },
+    "36": {
+      "label": "wrong_span",
+      "note": "Picked the number of sororities (seven) instead of fraternities (fifteen)."
+    },
+    "37": {
+      "label": "distractor_answer",
+      "note": "Passage governor died in 1752, not 1725; model answered his name."
+    },
+    "38": {
+      "label": "distractor_answer",
+      "note": "Reworded question; borderline, as the answer matches the passage's description of mid-ocean ridges."
+    },
+    "39": {
+      "label": "invented_from_memory",
+      "note": "Source paragraph not retrieved; answered 'No' from general knowledge."
+    },
+    "40": {
+      "label": "distractor_answer",
+      "note": "Retrieved Harvard library paragraph (about 80 libraries, not 12); answered Harvard."
+    },
+    "41": {
+      "label": "wrong_span",
+      "note": "Gave only the upper bound (200,000) of the gold range."
+    },
+    "42": {
+      "label": "distractor_answer",
+      "note": "Passage calls it a fundamental error; question says non-fundamental."
+    },
+    "43": {
+      "label": "retrieval_miss",
+      "note": "Retrieved an unrelated pharmacy paragraph; answer 'region' is a guess."
+    },
+    "44": {
+      "label": "distractor_answer",
+      "note": "Lake Constance has three bodies of water, not the Obersee."
+    },
+    "45": {
+      "label": "distractor_answer",
+      "note": "Passage says Davies proposed a nationwide network, not Baran."
+    },
+    "46": {
+      "label": "distractor_answer",
+      "note": "Passage is about pushing, question about pulling."
+    },
+    "47": {
+      "label": "distractor_answer",
+      "note": "Passage says the Palace was a gift from the Soviet Union, not Poland."
+    },
+    "48": {
+      "label": "wrong_span",
+      "note": "Answered 'zero net force' (in the passage) instead of 'dynamic equilibrium'."
+    },
+    "49": {
+      "label": "retrieval_miss",
+      "note": "Retrieved a British-empire paragraph without the answer; refusing was reasonable given what it saw."
+    },
+    "50": {
+      "label": "distractor_answer",
+      "note": "Passage: classes depend on the value of spin; question asks about 'formation'."
+    }
+  }
+}
