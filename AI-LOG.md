@@ -66,6 +66,9 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   my notes (items 34, 35, 42) say the passage contradicts the gold label;
   for items 31 and 37 my notes say the question is not answerable, which
   agrees with the gold label, and item 45 has no note. The README says 3.
+- 2026-12-07: Told the AI to push. After the push, `gh repo view` showed the
+  repo was already public, so the visibility did not need to change.
+  Changed CLAUDE.md: the AI may push to main when I explicitly say "push".
 
 ## AI suggestions I rejected
 

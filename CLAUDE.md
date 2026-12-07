@@ -51,7 +51,7 @@ On questions where some have an answer in the source text and some do not, which
 
 ## Hard limits
 - Spend no money, use no paid API, and use no account or key I have not set up for this project.
-- Do not delete or change anything outside this folder. Commit locally; do not push or publish.
+- Do not delete or change anything outside this folder. Commit locally. Push to main only when I explicitly say "push"; otherwise do not push or publish.
 - Never invent, cherry-pick or adjust results. Every number comes from code that ran. Report null or negative results.
 - If the hardware cannot finish a full run, shrink the sample or model, and say so in the README.
 
