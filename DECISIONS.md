@@ -190,3 +190,12 @@ test answer exists:
    not from telling answerable and unanswerable apart: B's refusal rate on
    answerable questions will be at least half of its refusal rate on
    unanswerable ones.
+
+**C3. Test run interrupted once and resumed.** Claude Code stopped the test
+run for low system memory after A and B had finished (400 each) and C had 23
+of 400 answers. Every saved line was valid JSON. No test output was scored or
+read before the run was complete. The owner resumed the same command
+(`run --split test --config configs/frozen.json`) in a separate terminal at
+the same tagged commit; the runner skipped the 823 questions already answered.
+All 1,600 test rows record commit `702b7e1` (tag `frozen-config`), and each
+file holds exactly the 400 test question ids once.
