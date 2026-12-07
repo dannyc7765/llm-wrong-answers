@@ -199,3 +199,34 @@ read before the run was complete. The owner resumed the same command
 the same tagged commit; the runner skipped the 823 questions already answered.
 All 1,600 test rows record commit `702b7e1` (tag `frozen-config`), and each
 file holds exactly the 400 test question ids once.
+
+## Fresh-eyes review (after the test run)
+
+**R1. Leakage.** No overlap between dev and test questions, paragraphs or
+articles (tests pass). All 1,600 test rows come from the tagged commit, and
+the frozen config was chosen from dev outputs only. Known and disclosed: test
+recall@k was printed once before any model run (U3). The retrieval corpus
+includes test paragraphs by design (D4).
+
+**R2. Scoring.** Counts recomputed directly from the raw test outputs match
+the tables (for example B: 152 of 200 made up, 25 of 200 answerable refused).
+A keyword scan of the test answers found 2 refusal-like answers in A that the
+frozen rule counts as answers. The rule was not changed (it is frozen); this
+is reported in the README Limits. The rule-selected C failure example turned
+out to be a likely SQuAD labeling error; the README says so.
+
+**R3. Overclaiming.** The README first said that seeing the related
+paragraph "is what tempts" D to answer and that retrieval misses "cause" its
+refusals. The retrieval-hit and retrieval-miss groups are not a controlled
+comparison, so the wording was changed to describe the pattern only.
+`check_readme_numbers.py` checks only that each README decimal appears in a
+results file, not that it is used in the right place, so README numbers were
+also checked by hand against `results/test_results.md`.
+
+**R4. Reproducibility.** The report writers produced CRLF line endings on
+Windows, so a rebuild marked every results file as modified although the
+content was the same. They now write LF; a rebuild leaves the tree clean. In a
+fresh clone with a fresh Python 3.12.7 venv, ruff, ruff format, mypy and all
+54 tests pass, the report rebuild matches the committed files, and the README
+number check passes. A venv on Python 3.14 could not install the pinned numpy
+(no wheel, no compiler); the README now says to use Python 3.12.

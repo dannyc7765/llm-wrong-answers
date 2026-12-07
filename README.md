@@ -150,6 +150,7 @@ Every choice, with the alternative considered, is in
 
 ## How to reproduce
 
+Use Python `3.12` (the pinned numpy has no prebuilt wheel for newer versions).
 Rebuild every table, chart and the demo page from the saved outputs (no
 model, no download):
 

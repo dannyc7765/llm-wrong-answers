@@ -69,7 +69,7 @@ def check_runs(runs: dict[str, list[Record]], expected: int) -> None:
 
 def write_csv(path: Path, header: list[str], rows: list[list[object]]) -> None:
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
         w.writerows(rows)
 
@@ -369,7 +369,9 @@ def build_split(split: str, expected: int) -> None:
         "",
         *examples(runs),
     ]
-    (RESULTS_DIR / f"{split}_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (RESULTS_DIR / f"{split}_results.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
+    )
     tradeoff_chart(split)
     print(f"wrote results for {split}")
 

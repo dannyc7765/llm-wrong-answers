@@ -176,5 +176,5 @@ def build_demo() -> None:
         .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     )
     DEMO.parent.mkdir(exist_ok=True)
-    DEMO.write_text(page, encoding="utf-8")
+    DEMO.write_text(page, encoding="utf-8", newline="\n")
     print(f"wrote {DEMO} ({split} set)")

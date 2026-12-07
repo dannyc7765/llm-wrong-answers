@@ -143,7 +143,9 @@ def review() -> None:
     ]
     for k, desc in CATEGORIES.items():
         lines.append(f"| {k} | {counts.get(k, 0)} | {desc} |")
-    (RESULTS_DIR / "failure_categories.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (RESULTS_DIR / "failure_categories.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
+    )
     print(f"wrote {REVIEW} and results/failure_categories.md")
 
 
