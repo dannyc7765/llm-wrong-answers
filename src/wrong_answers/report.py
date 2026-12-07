@@ -261,7 +261,11 @@ def examples(runs: dict[str, list[Record]]) -> list[str]:
             title = "Setup B answered an unanswerable question despite being allowed to say IDK"
         lines.append(f"### {title}")
         lines.append("")
-        lines.append(f"{len(match)} of {len(recs)} {setup} answers match this pattern.")
+        # Denominator: the questions on which this failure can happen.
+        answerable = rule == "unnecessary_refusal"
+        n_pool = sum(1 for r in recs if r["is_impossible"] != answerable)
+        pool = "answerable" if answerable else "unanswerable"
+        lines.append(f"{setup}: {len(match)} of {n_pool} {pool} questions match this pattern.")
         lines.append("")
         if not match:
             continue

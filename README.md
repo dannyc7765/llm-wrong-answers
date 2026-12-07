@@ -68,18 +68,20 @@ Chosen by a fixed rule in `report.examples` (first matching question by
 question id), not by hand. The first and third rules matched the same question.
 
 1. **D made up an answer although the right paragraph was retrieved** (128 of
-   400 D answers fit this pattern). *"Water from broke through and joined the
+   200 unanswerable questions). *"Water from broke through and joined the
    westward flow to the Pacific?"* The paragraph says the water broke through
    the Purus Arch and joined the *easterly* flow toward the Atlantic, so
    SQuAD marks it unanswerable. D answered "Solimões Basin" (C gave the same
    answer).
-2. **C refused although it had the paragraph with the answer** (1 of 400).
+2. **C refused although it had the paragraph with the answer** (1 of 200
+   answerable questions).
    *"What Harvard Alumni was the Palestine Prime Minister?"* Gold answers:
    Benjamin Netanyahu / Benazir Bhutto. The paragraph lists Netanyahu as the
    *Israeli* and Bhutto as the *Pakistani* prime minister, so C's "I don't
    know" is arguably correct: this one looks like a dataset error, not a
    model error.
-3. **B answered although it may say "I don't know"** (152 of 400 B answers).
+3. **B answered although it may say "I don't know"** (152 of 200
+   unanswerable questions).
    Same question as example 1: A and B both answered "Snake River", a
    world-knowledge guess with no passage in view.
 
@@ -178,23 +180,17 @@ python -m wrong_answers.report
 The demo page is `demo/index.html` (open it in a browser; no server). Exact
 package versions are in `requirements-lock.txt`.
 
-## Authorship
+## How this was built
 
 AI tools wrote and ran this project. Claude (Opus 5.5, in Claude Code) wrote
-the code, tests, prompts, configs, documentation and this README, ran the
-experiments, and assigned the failure-category labels. The owner set the
-project brief and made the decisions listed in [`AI-LOG.md`](AI-LOG.md). The
-owner has not hand-labeled the failures; `review.csv` (kept local) has an
-empty column for that.
-
-## How I used AI
-
-The project was built by an AI agent working from a written brief
-(`CLAUDE.md`). At real decision points (the dev tuning rule, the refusal rule,
-the headline metric) the agent stopped, gave two options with trade-offs, and
-I chose. It also waited for my approval of the frozen config before the
-one-time test run. Those
-choices and my reasons are logged in [`AI-LOG.md`](AI-LOG.md), which also
-has sections for AI suggestions I rejected and mistakes caught in review
-(left empty where nothing happened). Routine choices the agent
-made on its own are in [`DECISIONS.md`](DECISIONS.md).
+the code, tests, prompts, configs and documentation, including this README,
+and ran the experiments. I wrote the brief (`CLAUDE.md`) and made the
+decisions logged in [`AI-LOG.md`](AI-LOG.md): at real decision points (the
+dev tuning rule, the refusal rule, the headline metric) Claude stopped and
+gave me two options with trade-offs, and I chose. I approved the frozen config
+before the one-time test run. The 50 failure-category labels were assigned
+by Claude and have not yet been reviewed by a person; `review.csv` (kept
+local) has an empty column for my own labels. AI-LOG.md also has sections for
+AI suggestions I rejected and mistakes caught in review, left empty where
+nothing happened. Routine choices Claude made on its own are in
+[`DECISIONS.md`](DECISIONS.md).

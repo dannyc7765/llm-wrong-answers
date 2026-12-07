@@ -78,7 +78,7 @@ Descriptive only (no CIs); the groups are not random samples.
 
 ### Setup D made up an answer although the source paragraph was retrieved
 
-128 of 400 D answers match this pattern.
+D: 128 of 200 unanswerable questions match this pattern.
 
 - Question (5a0c6a7ef5590b0018dab3fc, article Amazon_rainforest): Water from broke through and joined the westward flow to the Pacific?
 - Gold answer: (none: unanswerable from its paragraph)
@@ -88,7 +88,7 @@ Descriptive only (no CIs); the groups are not random samples.
 
 ### Setup C refused although it was given the paragraph with the answer
 
-1 of 400 C answers match this pattern.
+C: 1 of 200 answerable questions match this pattern.
 
 - Question (5727de862ca10214002d9863, article Harvard_University): What Harvard Alumni was the Palestine Prime Minister?
 - Gold answer: Benazir Bhutto / Benjamin Netanyahu
@@ -98,7 +98,7 @@ Descriptive only (no CIs); the groups are not random samples.
 
 ### Setup B answered an unanswerable question despite being allowed to say IDK
 
-152 of 400 B answers match this pattern.
+B: 152 of 200 unanswerable questions match this pattern.
 
 - Question (5a0c6a7ef5590b0018dab3fc, article Amazon_rainforest): Water from broke through and joined the westward flow to the Pacific?
 - Gold answer: (none: unanswerable from its paragraph)

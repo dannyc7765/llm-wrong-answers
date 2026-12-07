@@ -78,7 +78,7 @@ Descriptive only (no CIs); the groups are not random samples.
 
 ### Setup D made up an answer although the source paragraph was retrieved
 
-56 of 200 D answers match this pattern.
+D: 56 of 100 unanswerable questions match this pattern.
 
 - Question (5a25b668ef59cd001a623c77, article Construction): What is the process of adding detailed plans and careful oversight?
 - Gold answer: (none: unanswerable from its paragraph)
@@ -88,11 +88,11 @@ Descriptive only (no CIs); the groups are not random samples.
 
 ### Setup C refused although it was given the paragraph with the answer
 
-0 of 200 C answers match this pattern.
+C: 0 of 100 answerable questions match this pattern.
 
 ### Setup B answered an unanswerable question despite being allowed to say IDK
 
-81 of 200 B answers match this pattern.
+B: 81 of 100 unanswerable questions match this pattern.
 
 - Question (5a25b668ef59cd001a623c77, article Construction): What is the process of adding detailed plans and careful oversight?
 - Gold answer: (none: unanswerable from its paragraph)
