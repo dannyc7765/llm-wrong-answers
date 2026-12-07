@@ -1,5 +1,7 @@
 # Does the fix actually work? Measuring LLM wrong answers
 
+[![ci](https://github.com/dannyc7765/llm-wrong-answers/actions/workflows/ci.yml/badge.svg)](https://github.com/dannyc7765/llm-wrong-answers/actions/workflows/ci.yml)
+
 ## Question and answer
 
 On a mix of SQuAD 2.0 questions that do and do not have an answer in their
@@ -209,3 +211,15 @@ code that computes the agreement. AI-LOG.md also has sections for
 AI suggestions I rejected and mistakes caught in review, left empty where
 nothing happened. Routine choices Claude made on its own are in
 [`DECISIONS.md`](DECISIONS.md).
+
+## License
+
+Code: MIT, see [`LICENSE`](LICENSE).
+
+- **SQuAD 2.0** (Rajpurkar, Jia & Liang, 2018) is licensed `CC BY-SA 4.0`. The
+  full dataset file is not included; `prepare` downloads it. The 600 sampled
+  questions, with their paragraphs and gold answers, do appear in
+  `data/splits/`, `outputs/`, `results/` and `demo/index.html`. That text
+  stays under `CC BY-SA 4.0`, not MIT.
+- **Qwen2.5-1.5B-Instruct** is licensed Apache-2.0. The model weights are not
+  included; they are downloaded from Hugging Face when the model is run.

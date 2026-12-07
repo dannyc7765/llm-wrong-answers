@@ -38,5 +38,3 @@ transformers==4.46.3
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
-# Editable Git install with no remote (wrong-answers==0.1.0)
--e c:\users\daniel\onedrive\desktop\llm-wrong-answers
